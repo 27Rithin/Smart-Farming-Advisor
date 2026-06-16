@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Crop Result</title>
+
+    <!-- 🔥 PREMIUM MODERN FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: url("/static/img.jpg") no-repeat center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* 🌟 BACKGROUND GLOW EFFECT */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center,
+                rgba(0,255,180,0.25),
+                rgba(0,0,0,0.7));
+            z-index: 0;
+        }
+
+        /* 💎 MAIN CARD */
+        .box {
+            position: relative;
+            z-index: 1;
+            width: 720px;
+            padding: 55px;
+            border-radius: 25px;
+            background: rgba(20, 20, 20, 0.55);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 0 80px rgba(0,255,180,0.25);
+            text-align: center;
+
+            animation: floatMove 5s ease-in-out infinite;
+        }
+
+        /* 🔥 FLOAT */
+        @keyframes floatMove {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* 🚀 TITLE */
+        h1 {
+            font-family: 'Sora', sans-serif;
+            font-size: 44px;
+            font-weight: 700;
+
+            background: linear-gradient(90deg, #00ffcc, #00ff99, #00e6ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+
+            text-shadow: 0 0 25px rgba(0,255,200,0.4);
+        }
+
+        /* 🌿 TAGLINE */
+        .subtitle {
+            font-size: 23px;
+            color: white;
+            margin-bottom: 28px;
+            letter-spacing: 0.6px;
+        }
+
+        /* 🖼 IMAGE */
+        .crop-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            border: 2px solid rgba(255,255,255,0.5);
+
+            transition: 0.4s;
+        }
+
+        .crop-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0,255,180,0.6);
+        }
+
+        /* 📢 RESULT TEXT */
+        h2 {
+            font-size: 24px;
+            font-weight: 400;
+            color: #f1f1f1;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        h2 span {
+            color: #00ffcc;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0,255,200,0.5);
+        }
+
+        /* 🔘 BUTTON */
+        a {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            color: #00ffcc;
+            border: 2px solid #00ffcc;
+            transition: 0.3s;
+            font-size: 15px;
+        }
+
+        a:hover {
+            background: linear-gradient(90deg, #00ffcc, #00ff99);
+            color: black;
+            box-shadow: 0 0 20px rgba(0,255,200,0.7);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>Smart Crop Recommendation</h1>
+
+        <p class="subtitle">🌾 Make Every SEED Count</p>
+
+        <img src="{{ url_for('static', filename=image) }}" class="crop-img">
+
+        <h2>
+            <span>{{ prediction.split(' ')[0] }}</span> is the best crop to be cultivated right there
+        </h2>
+
+        <a href="/home">← Back to Dashboard</a>
+        <a href="/history" style="margin-left: 15px; background: rgba(0, 255, 200, 0.15);">View History →</a>
+
+    </div>
+
+</body>
+</html>
